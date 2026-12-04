@@ -4,7 +4,7 @@ Backend Lokerin, platform kerja berbasis suara dan teks untuk pekerjaan informal
 
 ## Stack
 
-Fastify 5 (TypeScript, Node 22+), agen Mastra dengan DeepSeek V4.1 Flash lewat OpenRouter, Neon Postgres + pgvector lewat Drizzle, suara OpenAI `gpt-live-1`, PDF CV dengan Chromium (Playwright), dan pembaruan langsung lewat Server-Sent Events.
+Fastify 5 (TypeScript, Node 22+), agen Mastra dengan Claude (Anthropic API), Neon Postgres + pgvector lewat Drizzle, suara OpenAI `gpt-live-1`, PDF CV dengan Chromium (Playwright), dan pembaruan langsung lewat Server-Sent Events.
 
 ## Menjalankan secara lokal
 
@@ -20,11 +20,11 @@ pnpm dev               # http://localhost:8080
 
 `pnpm db:embed` mengisi embedding yang masih kosong, misalnya bila seed berjalan saat kunci API bermasalah.
 
-`pnpm eval:agen` memeriksa apakah agen memilih alat yang benar untuk 12 percakapan contoh. Alatnya tiruan, jadi tidak ada yang ditulis ke database, tetapi tiap skenario memanggil model sungguhan lewat OpenRouter.
+`pnpm eval:agen` memeriksa apakah agen memilih alat yang benar untuk 12 percakapan contoh. Alatnya tiruan, jadi tidak ada yang ditulis ke database, tetapi tiap skenario memanggil model sungguhan lewat API Anthropic.
 
 ## Variabel environment
 
-Lihat `.env.example`. Yang wajib: `DATABASE_URL`, `SESSION_SECRET` (minimal 32 karakter), dan `OPENROUTER_API_KEY` (agen dan embedding). `OPENAI_API_KEY` hanya untuk panggilan suara; tanpanya, `POST /suara/sesi` menjawab 503 dan obrolan teks tetap jalan. `FRONTEND_ORIGINS` berisi origin frontend yang boleh memanggil API. `VAPID_PUBLIC_KEY` dan `VAPID_PRIVATE_KEY` (buat dengan `npx web-push generate-vapid-keys`) menyalakan push Kabar; tanpanya, Kabar tetap tersimpan dan tampil di aplikasi. `MAPBOX_SECRET_TOKEN` adalah token rahasia Mapbox (`sk.*`) dengan izin `tokens:write`; server memakainya untuk membuat token sementara baca-saja bagi peta di browser, dan token rahasianya tidak pernah dikirim ke frontend.
+Lihat `.env.example`. Yang wajib: `DATABASE_URL`, `SESSION_SECRET` (minimal 32 karakter), dan `ANTHROPIC_API_KEY` (agen obrolan dan CV). `OPENAI_API_KEY` dipakai untuk embedding pencocokan dan panggilan suara; tanpanya, `POST /suara/sesi` menjawab 503. Model Claude diatur lewat `ANTHROPIC_MODEL`. `FRONTEND_ORIGINS` berisi origin frontend yang boleh memanggil API. `VAPID_PUBLIC_KEY` dan `VAPID_PRIVATE_KEY` (buat dengan `npx web-push generate-vapid-keys`) menyalakan push Kabar; tanpanya, Kabar tetap tersimpan dan tampil di aplikasi. `MAPBOX_SECRET_TOKEN` adalah token rahasia Mapbox (`sk.*`) dengan izin `tokens:write`; server memakainya untuk membuat token sementara baca-saja bagi peta di browser, dan token rahasianya tidak pernah dikirim ke frontend.
 
 Database memakai ekstensi `vector` (pgvector, untuk pencocokan) dan `postgis` (untuk lowongan di sekitar). Migrasi `0003_postgis` menyalakan PostGIS dan menambah kolom `lowongan.titik` (geography, terisi otomatis dari lat dan lng) dengan indeks GiST.
 

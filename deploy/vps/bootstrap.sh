@@ -101,7 +101,7 @@ DATABASE_URL_UNPOOLED=postgres://lokerin:$SANDI_DB@127.0.0.1:5432/lokerin
 SESSION_SECRET=$(openssl rand -hex 32)
 FRONTEND_ORIGINS=https://lokerin.site,https://app.lokerin.site
 PUBLIC_WEB_URL=https://app.lokerin.site
-# Isi sisanya dari .env.example: GOOGLE_CLIENT_IDS, MAPBOX_SECRET_TOKEN, VAPID_*, OPENROUTER_*, OPENAI_*, LIVE_*
+# Isi sisanya dari .env.example: GOOGLE_CLIENT_IDS, MAPBOX_SECRET_TOKEN, VAPID_*, ANTHROPIC_*, OPENAI_*, LIVE_*
 EOF
   umask 022
 fi
